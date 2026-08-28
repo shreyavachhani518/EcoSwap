@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoSwap</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🌱 EcoSwap</h1>
+        <p class="subtitle">Reusable Item Exchange Platform</p>
+
+        <!-- ================= Form ================= -->
+
+        <div class="form">
+
+            <input
+                type="text"
+                id="itemName"
+                placeholder="Item Name">
+
+            <input
+                type="text"
+                id="category"
+                placeholder="Category">
+
+            <input
+                type="text"
+                id="condition"
+                placeholder="Condition">
+
+            <input
+                type="text"
+                id="owner"
+                placeholder="Owner Name">
+
+            <select id="status">
+
+                <option value="Available">🟢 Available</option>
+                <option value="Reserved">🟡 Reserved</option>
+                <option value="Exchanged">🔴 Exchanged</option>
+
+            </select>
+
+            <input
+                type="text"
+                id="exchangeFor"
+                placeholder="Exchange For">
+
+            <button
+                id="saveBtn"
+                onclick="saveItem()">
+
+                ➕ Add Item
+
+            </button>
+
+        </div>
+
+        <!-- ================= Buttons ================= -->
+
+        <div class="topButtons">
+
+            <button
+                class="displayBtn"
+                onclick="displayItems()">
+
+                📋 Display All
+
+            </button>
+
+            <button
+                class="findBtn"
+                onclick="showSearch()">
+
+                🔍 Find Item
+
+            </button>
+
+        </div>
+
+        <!-- ================= Search Box ================= -->
+
+        <div id="searchBox" style="display:none;">
+
+            <select id="searchField">
+
+                <option value="itemName">Item Name</option>
+
+                <option value="category">Category</option>
+
+                <option value="condition">Condition</option>
+
+                <option value="owner">Owner</option>
+
+                <option value="status">Availability</option>
+
+                <option value="exchangeFor">Exchange For</option>
+
+            </select>
+
+            <input
+                type="text"
+                id="searchValue"
+                placeholder="Enter Search Value">
+
+            <button onclick="searchItem()">
+
+                Search
+
+            </button>
+
+        </div>
+
+        <!-- ================= Items ================= -->
+
+        <h2
+            id="itemsHeading"
+            style="display:none;">
+
+            Available Items
+
+        </h2>
+
+        <div id="itemList"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

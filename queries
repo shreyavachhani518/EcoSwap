@@ -1,0 +1,75 @@
+step 1:
+First enter MongoDB:
+mongosh
+
+
+step 2:
+show dbs
+
+
+step 3:
+Select your database:
+use EcoSwapDB
+
+
+step 4:
+Display all collections:
+show collections
+
+
+------Queries------
+
+
+db.items.insertOne({
+    itemName: "Laptop",
+    category: "Electronics",
+    condition: "Good",
+    owner: "Shreya",
+    exchangeFor: "Tablet",
+    status: "Available"
+})
+
+
+db.items.find()
+
+db.items.find().pretty()
+
+db.items.findOne({
+    itemName: "Laptop"
+})
+
+db.items.updateOne(
+    { itemName: "Laptop" },
+    {
+        $set: {
+            condition: "Excellent"
+        }
+    }
+)
+
+db.items.updateMany(
+    { status: "Available" },
+    {
+        $set: {
+            status: "Exchanged"
+        }
+    }
+)
+
+db.items.deleteOne({
+    itemName: "Laptop"
+})
+
+db.items.deleteMany({
+    category: "Electronics"
+})
+
+db.items.find({
+    category: "Books"
+}).pretty()
+
+db.items.find({
+    status: "Available"
+})
+
+
